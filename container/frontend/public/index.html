@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AvitoLoader MVP UI</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">AL</div>
+        <div>
+          <h1>AvitoLoader</h1>
+          <p>MVP UI + NocoDB shared view</p>
+        </div>
+      </div>
+
+      <nav class="menu">
+        <button class="menu-btn active" data-tab="dashboard">Дашборд</button>
+        <button class="menu-btn" data-tab="products">Товары</button>
+        <button class="menu-btn" data-tab="publish">Публикация</button>
+        <button class="menu-btn" data-tab="finance">Финансы</button>
+        <button class="menu-btn" data-tab="nocodb">NocoDB View</button>
+      </nav>
+
+      <div class="sidebar-note">
+        <strong>NocoDB в MVP</strong>
+        <p>Фронт реально использует NocoDB через публичный shared view, встроенный в интерфейс.</p>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div>
+          <h2 id="page-title">Дашборд</h2>
+          <p class="muted">Источник данных — public shared view NocoDB. Команды публикации и синхронизации оставлены заглушками.</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="open-nocodb" class="secondary-btn">Открыть NocoDB</button>
+          <button id="reload-embed" class="primary-btn">Обновить view</button>
+        </div>
+      </header>
+
+      <section class="tab active" id="tab-dashboard">
+        <div class="grid kpis">
+          <div class="card"><span>Источник данных</span><strong>NocoDB</strong></div>
+          <div class="card"><span>Режим</span><strong>Shared view</strong></div>
+          <div class="card"><span>Backend</span><strong>Stub</strong></div>
+          <div class="card"><span>Frontend</span><strong>Docker</strong></div>
+        </div>
+        <div class="card">
+          <h3>Назначение MVP</h3>
+          <p>Это экзаменационный интерфейс-оболочка. CRUD-данные показывает NocoDB, а кнопки публикации работают как локальные заглушки до подключения полноценного backend API.</p>
+        </div>
+      </section>
+
+      <section class="tab" id="tab-products">
+        <div class="grid two-cols">
+          <div class="card">
+            <h3>Форма товара</h3>
+            <form id="product-form" class="form">
+              <label>Название<input name="name" placeholder="Кроссовки Adidas" /></label>
+              <label>Цена<input name="price" type="number" placeholder="7490" /></label>
+              <label>Категория<input name="category" placeholder="Обувь" /></label>
+              <label>Паллета<input name="pallet" placeholder="PLT-MSK-001" /></label>
+              <label>Описание<textarea name="description" placeholder="Описание товара"></textarea></label>
+              <button type="submit" class="primary-btn">Сохранить (заглушка)</button>
+            </form>
+          </div>
+          <div class="card">
+            <h3>Переход к реальным данным</h3>
+            <p>Для реальных записей открой вкладку <strong>NocoDB View</strong>. Там встраивается твой публичный view.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab" id="tab-publish">
+        <div class="grid two-cols">
+          <div class="card">
+            <h3>Публикация</h3>
+            <div class="stack">
+              <button class="primary-btn mock-action" data-action="publish-avito">Опубликовать в Avito</button>
+              <button class="primary-btn mock-action" data-action="publish-tg">Опубликовать в Telegram</button>
+              <button class="secondary-btn mock-action" data-action="sync-status">Синхронизировать статусы</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Лог действий</h3>
+            <pre id="log-box" class="log-box">[MVP] Shared view подключён. Backend-команды пока работают как заглушки.</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab" id="tab-finance">
+        <div class="card">
+          <h3>Финансы</h3>
+          <p>В этой версии можно использовать отдельный shared view NocoDB под таблицу финансов, если потом дашь вторую публичную ссылку.</p>
+        </div>
+      </section>
+
+      <section class="tab" id="tab-nocodb">
+        <div class="card full-height">
+          <div class="embed-header">
+            <div>
+              <h3>NocoDB shared view</h3>
+              <p class="muted">Встроенный публичный view из переменной окружения `NOCODB_VIEW_URL`.</p>
+            </div>
+            <button id="open-full" class="secondary-btn">Открыть в новой вкладке</button>
+          </div>
+          <iframe id="nocodb-frame" title="NocoDB shared view"></iframe>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/config.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
